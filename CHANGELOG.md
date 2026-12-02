@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0 (Sprint 2: main pages)
+
+- Overview: season command center (arch gauge, live countdown to Christmas, daily target), KPI cards with sparklines, revenue chart, sales-by-category donut, top products and recent orders.
+- Orders: list with search, status and date filters, bulk actions and a detail drawer, plus a pipeline board with drag and drop and a keyboard-friendly Move menu.
+- Products: grid and list views, drawn artwork with one picture per product, stock meter, filters, and an edit and add drawer with validation and a variants table.
+- Customers: list with segments (new, loyal, at risk) and a profile page with order history.
+- Analytics: 7, 14 and 30 day ranges, traffic chart, shopping-journey funnel and visitor heatmap.
+- AI assistant panel with scripted demo answers. `src/ai/aiClient.ts` is the one place to connect your own AI service.
+- Notifications center with unread count.
+- Fixed: heatmap columns, layout on 360 px phones, and the Search button name for voice control.
+
+## 0.2.0 (Sprint 1: app shell and design system)
+
+- App shell: routing, collapsible sidebar, mobile menu, top bar, breadcrumbs, skip link and page titles.
+- Theme and text-direction switching for light, dark and holiday, and left-to-right and right-to-left.
+- 24 reusable components: buttons, form fields, badges, avatars, tooltips, dropdown menus, modals, drawers, tabs, toasts, skeletons, empty states, pagination and a data table with sorting, selection and bulk actions.
+- Command palette (Ctrl/Cmd+K).
+- Motion that stops for people who prefer reduced motion.
+- Holiday snow and countdown.
+- Sample data and a Components showcase page.
+
 ## 0.1.0 (Sprint 0)
 
 - Project set up: React, Vite, TypeScript, Tailwind CSS 4.

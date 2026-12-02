@@ -12,26 +12,6 @@ function PagePlaceholder({ title, description, sprint }: PagePlaceholderProps) {
   )
 }
 
-export function Products() {
-  return (
-    <PagePlaceholder
-      title="Products"
-      description="Product grid, product details and the edit form."
-      sprint={2}
-    />
-  )
-}
-
-export function Analytics() {
-  return (
-    <PagePlaceholder
-      title="Analytics"
-      description="Traffic, conversion funnel and orders heatmap."
-      sprint={2}
-    />
-  )
-}
-
 export function Settings() {
   return (
     <PagePlaceholder
