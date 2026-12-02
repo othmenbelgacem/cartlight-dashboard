@@ -49,10 +49,13 @@ export function Countdown({ target, doneLabel = 'It’s here!', className }: Cou
     <div
       role="timer"
       aria-label={`${plural(days, 'day')}, ${plural(hours, 'hour')}, ${plural(minutes, 'minute')} left`}
-      className={cx('grid grid-cols-4 gap-3', className)}
+      className={cx('grid grid-cols-4 gap-2 sm:gap-3', className)}
     >
       {units.map(([label, value]) => (
-        <div key={label} className="rounded-2xl border border-line bg-raised px-2 py-3 text-center">
+        <div
+          key={label}
+          className="rounded-2xl border border-line bg-raised px-1 sm:px-2 py-3 text-center"
+        >
           <div className="font-display text-3xl font-bold tabular-nums">
             {String(value).padStart(2, '0')}
           </div>

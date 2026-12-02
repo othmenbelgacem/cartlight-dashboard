@@ -36,7 +36,7 @@ function Breadcrumbs() {
   const trail = usePageTrail()
 
   return (
-    <nav aria-label="Breadcrumb" className="min-w-0">
+    <nav aria-label="Breadcrumb" className="hidden min-w-0 sm:block">
       <ol className="flex items-center gap-1.5 text-sm">
         <li className="text-muted">Cartlight</li>
         {trail.map((crumb, index) => {
@@ -170,7 +170,7 @@ export default function AppShell() {
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-line bg-bg/85 px-4 backdrop-blur sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-2 border-b border-line bg-bg/85 px-3 backdrop-blur sm:gap-3 sm:px-6 lg:px-8">
           <button
             type="button"
             aria-label="Open menu"
@@ -184,12 +184,12 @@ export default function AppShell() {
 
           <Breadcrumbs />
 
-          <div className="ms-auto flex items-center gap-2">
+          <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
               aria-label="Open command palette"
               onClick={() => setPaletteOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface p-2.5 text-sm text-muted transition-colors hover:text-fg md:px-4 md:py-2"
+              className="hidden items-center gap-2 rounded-full border border-line bg-surface p-2.5 text-sm text-muted transition-colors hover:text-fg sm:inline-flex md:px-4 md:py-2"
             >
               <Search size={18} />
               <span className="hidden md:inline">Search</span>

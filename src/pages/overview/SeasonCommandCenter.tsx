@@ -15,7 +15,7 @@ export function SeasonCommandCenter({ now }: { now?: Date }) {
 
   return (
     <BentoTile size="full" className="relative overflow-hidden md:p-8">
-      <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-[1fr_auto] md:items-center">
         <div>
           <h2 className="font-display text-xl font-bold">Season command center</h2>
           <p className="mt-1 text-muted">Christmas sales season. Goal: {formatTnd(season.goal)}.</p>
@@ -50,7 +50,7 @@ export function SeasonCommandCenter({ now }: { now?: Date }) {
           </dl>
         </div>
 
-        <div className="flex items-end gap-6 justify-self-center md:justify-self-end">
+        <div className="flex flex-wrap items-end justify-center gap-6 justify-self-center md:justify-self-end">
           <div>
             <p className="font-display text-6xl font-bold tabular-nums">{season.percent}%</p>
             <p className="text-sm text-muted">of the goal</p>

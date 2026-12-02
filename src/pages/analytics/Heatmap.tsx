@@ -7,12 +7,12 @@ export function Heatmap({ heat }: { heat: number[][] }) {
 
   return (
     <div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[44rem] border-separate border-spacing-1 text-xs">
+      <div className="relative overflow-x-auto">
+        <table className="w-full min-w-[44rem] table-fixed border-separate border-spacing-1 text-xs">
           <caption className="sr-only">Visitors by weekday and hour of the day</caption>
           <thead>
             <tr>
-              <td />
+              <td className="w-10" />
               {Array.from({ length: 24 }, (_, hour) => (
                 <th key={hour} scope="col" className="font-normal text-muted tabular-nums">
                   <span className={hour % 3 === 0 ? '' : 'sr-only'}>{hour}</span>
