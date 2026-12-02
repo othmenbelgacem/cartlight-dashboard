@@ -21,7 +21,7 @@ describe('command palette', () => {
 
   it('switches the theme from the palette', async () => {
     render(<App />)
-    await userEvent.click(screen.getByRole('button', { name: 'Open command palette' }))
+    await userEvent.click(screen.getByRole('button', { name: /^Search/ }))
     await userEvent.keyboard('dark{Enter}')
     expect(document.documentElement.dataset.theme).toBe('dark')
   })

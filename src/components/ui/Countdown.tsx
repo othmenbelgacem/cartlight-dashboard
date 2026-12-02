@@ -54,7 +54,7 @@ export function Countdown({ target, doneLabel = 'It’s here!', className }: Cou
       {units.map(([label, value]) => (
         <div
           key={label}
-          className="rounded-2xl border border-line bg-raised px-1 sm:px-2 py-3 text-center"
+          className="rounded-2xl border border-line bg-raised px-1 py-3 text-center sm:px-2"
         >
           <div className="font-display text-3xl font-bold tabular-nums">
             {String(value).padStart(2, '0')}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { BentoTile } from '../../components/ui/Card'
 import { Countdown } from '../../components/ui/Countdown'
-import { SEASON_END, season } from '../../data/stats'
+import { season, seasonEndFor } from '../../data/stats'
 import { formatShortDate, formatTnd } from '../../lib/format'
 
 const DAY = 86_400_000
@@ -10,7 +10,8 @@ const DAY = 86_400_000
 export function SeasonCommandCenter({ now }: { now?: Date }) {
   const [loadedAt] = useState(() => new Date())
   const current = now ?? loadedAt
-  const daysLeft = Math.max(1, Math.ceil((SEASON_END.getTime() - current.getTime()) / DAY))
+  const seasonEnd = seasonEndFor(current)
+  const daysLeft = Math.max(1, Math.ceil((seasonEnd.getTime() - current.getTime()) / DAY))
   const dailyTarget = Math.max(0, season.goal - season.sold) / daysLeft
 
   return (
@@ -20,7 +21,7 @@ export function SeasonCommandCenter({ now }: { now?: Date }) {
           <h2 className="font-display text-xl font-bold">Season command center</h2>
           <p className="mt-1 text-muted">Christmas sales season. Goal: {formatTnd(season.goal)}.</p>
 
-          <Countdown className="mt-5 max-w-lg" target={SEASON_END} doneLabel="Merry Christmas!" />
+          <Countdown className="mt-5 max-w-lg" target={seasonEnd} doneLabel="Merry Christmas!" />
 
           <dl className="mt-6 grid gap-5 sm:grid-cols-3">
             <div>
@@ -34,7 +35,7 @@ export function SeasonCommandCenter({ now }: { now?: Date }) {
               <dd className="font-display text-2xl font-bold tabular-nums">
                 {formatTnd(dailyTarget)}
                 <span className="block font-sans text-xs font-normal text-muted">
-                  a day for the next {daysLeft} days
+                  a day for the {daysLeft} days left, today included
                 </span>
               </dd>
             </div>

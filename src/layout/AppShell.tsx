@@ -187,12 +187,12 @@ export default function AppShell() {
           <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
             <button
               type="button"
-              aria-label="Open command palette"
+              aria-label={`Search ${SHORTCUT}`}
               onClick={() => setPaletteOpen(true)}
               className="hidden items-center gap-2 rounded-full border border-line bg-surface p-2.5 text-sm text-muted transition-colors hover:text-fg sm:inline-flex md:px-4 md:py-2"
             >
               <Search size={18} />
-              <span className="hidden md:inline">Search</span>
+              <span className="hidden md:inline">Search</span>{' '}
               <kbd className="hidden rounded-md border border-line bg-raised px-1.5 py-0.5 font-sans text-xs lg:inline">
                 {SHORTCUT}
               </kbd>

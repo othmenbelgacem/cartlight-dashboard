@@ -1,7 +1,7 @@
 import { orders, products } from '../data'
 import { reportFor, changeBetween } from '../data/analytics'
 import { customerRows } from '../data/customerStats'
-import { SEASON_END, season, topProducts } from '../data/stats'
+import { season, seasonEndFor, topProducts } from '../data/stats'
 import { formatCount, formatPercent, formatRate, formatShortDate, formatTnd } from '../lib/format'
 import { stockLevel } from '../pages/products/stock'
 
@@ -20,7 +20,7 @@ function bestSellers() {
 }
 
 function seasonProgress(now: Date) {
-  const daysLeft = Math.max(1, Math.ceil((SEASON_END.getTime() - now.getTime()) / DAY))
+  const daysLeft = Math.max(1, Math.ceil((seasonEndFor(now).getTime() - now.getTime()) / DAY))
   const perDay = Math.max(0, season.goal - season.sold) / daysLeft
   return (
     `You have sold ${formatTnd(season.sold)} of the ${formatTnd(season.goal)} Christmas goal (${season.percent}%).\n` +

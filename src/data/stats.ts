@@ -119,8 +119,16 @@ export const recentOrders = orders.slice(0, 5).map((order) => ({
 /** The goal for the Christmas sales season, in TND. */
 export const SEASON_GOAL = 3500
 
-/** The day the season ends: Christmas. */
-export const SEASON_END = new Date(2026, 11, 25)
+/**
+ * The Christmas that ends the season, counted from `now`.
+ * Christmas Day itself still counts, so the demo can say "Merry Christmas!".
+ * After that it points to next year, so the demo never goes stale.
+ */
+export function seasonEndFor(now: Date): Date {
+  const year = now.getFullYear()
+  const dayAfter = new Date(year, 11, 26)
+  return now.getTime() < dayAfter.getTime() ? new Date(year, 11, 25) : new Date(year + 1, 11, 25)
+}
 
 export const season = {
   goal: SEASON_GOAL,
