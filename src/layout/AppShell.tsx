@@ -2,6 +2,7 @@ import { Fragment, Suspense, lazy, useEffect, useState } from 'react'
 import {
   ChevronRight,
   CloudSnow,
+  Files,
   Languages,
   Menu,
   Moon,
@@ -16,7 +17,7 @@ import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { CommandPalette, type Command } from '../components/ui/CommandPalette'
 import { Snowfall } from '../components/ui/Snowfall'
 import { THEMES, useThemeSettings, type ThemeName } from '../theme/useThemeSettings'
-import { ALL_NAV } from './nav'
+import { ALL_NAV, DEMO_PAGES } from './nav'
 import Sidebar from './Sidebar'
 import { usePageTrail } from './usePageTitle'
 import { NotificationsCenter } from '../notifications/NotificationsCenter'
@@ -102,6 +103,14 @@ export default function AppShell() {
       label: `Go to ${label}`,
       group: 'Pages',
       icon: <Icon size={18} />,
+      run: () => navigate(path),
+    })),
+    ...DEMO_PAGES.map(({ path, label }) => ({
+      id: `open-${path}`,
+      label: `Open ${label}`,
+      group: 'Pages',
+      icon: <Files size={18} />,
+      keywords: 'auth account error status',
       run: () => navigate(path),
     })),
     ...THEMES.map((name) => {

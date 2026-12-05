@@ -27,3 +27,11 @@
 - Design tokens for three themes (light, dark, holiday) with automated contrast tests.
 - Theme and text-direction switching, saved between visits, no flash on load.
 - Foundation page showing palette, type and buttons.
+
+## 0.4.0 (Sprint 3: finishing, in progress)
+
+- Sign in, sign up, forgot password and verification code pages. Each mistake is explained next to its field, and the keyboard focus moves to the first one.
+- `src/auth/authClient.ts` is the one place to connect your own sign-in service. No keys and no network calls in this template.
+- 404, 500 and maintenance pages. The maintenance page has a countdown.
+- An "Auth & status pages" page that lists all of them. The command palette opens them too.
+- Theme and direction switches on pages that have no top bar.
