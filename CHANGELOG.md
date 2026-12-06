@@ -35,3 +35,6 @@
 - 404, 500 and maintenance pages. The maintenance page has a countdown.
 - An "Auth & status pages" page that lists all of them. The command palette opens them too.
 - Theme and direction switches on pages that have no top bar.
+- Settings page with four tabs: profile, store details, notifications, and team and roles. Forms explain each mistake, show whether anything is unsaved, and can be reset.
+- Team and roles: invite a person, change a role, remove someone (with a confirmation), and a table of what each role can do.
+- Fixed: tables that scroll sideways no longer stretch the whole page on phones.

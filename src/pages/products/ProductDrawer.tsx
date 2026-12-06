@@ -171,7 +171,7 @@ export function ProductDrawer({ draft, nextId, onClose, onSave }: ProductDrawerP
             <p className="mt-1 text-sm text-muted">
               Each version of this product. Their stock adds up to the saved stock above.
             </p>
-            <div className="mt-3 overflow-x-auto rounded-xl border border-line">
+            <div className="relative mt-3 overflow-x-auto rounded-xl border border-line">
               <table className="w-full min-w-[22rem] border-collapse text-sm">
                 <caption className="sr-only">Variants of {product.name}</caption>
                 <thead className="bg-raised text-muted">

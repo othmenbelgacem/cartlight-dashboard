@@ -136,7 +136,7 @@ export default function Overview() {
               View all orders
             </Link>
           </div>
-          <div className="mt-4 overflow-x-auto">
+          <div className="relative mt-4 overflow-x-auto">
             <table className="w-full min-w-[28rem] border-collapse text-sm">
               <caption className="sr-only">Recent orders</caption>
               <thead className="text-muted">

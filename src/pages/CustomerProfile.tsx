@@ -111,7 +111,7 @@ export default function CustomerProfile() {
               description="Orders from this customer will show up here."
             />
           ) : (
-            <div className="mt-4 overflow-x-auto">
+            <div className="relative mt-4 overflow-x-auto">
               <table className="w-full min-w-[30rem] border-collapse text-sm">
                 <caption className="sr-only">Orders by {customer.name}</caption>
                 <thead className="text-muted">

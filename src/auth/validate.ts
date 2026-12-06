@@ -2,9 +2,10 @@ export type FieldErrors<Name extends string> = Partial<Record<Name, string>>
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-function checkEmail(value: string): string | undefined {
+/** `what` completes "Enter ...", for example "the support email address". */
+export function checkEmail(value: string, what = 'your email address'): string | undefined {
   const email = value.trim()
-  if (!email) return 'Enter your email address.'
+  if (!email) return `Enter ${what}.`
   if (!EMAIL.test(email)) return 'Enter an email address like name@example.com.'
   return undefined
 }
