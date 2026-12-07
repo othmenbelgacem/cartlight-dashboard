@@ -1,23 +1,42 @@
-import { Languages, Moon, Snowflake, Sun, type LucideIcon } from 'lucide-react'
+import { CloudSnow, Languages } from 'lucide-react'
 import { THEMES, type Direction, type ThemeName } from '../theme/useThemeSettings'
-
-const THEME_META: Record<ThemeName, { label: string; Icon: LucideIcon }> = {
-  light: { label: 'Light', Icon: Sun },
-  dark: { label: 'Dark', Icon: Moon },
-  holiday: { label: 'Holiday', Icon: Snowflake },
-}
+import { THEME_META } from './themeMeta'
 
 type AppearanceControlsProps = {
   theme: ThemeName
   setTheme: (theme: ThemeName) => void
   dir: Direction
   setDir: (dir: Direction) => void
+  /** Pass both to show the snow button. It only appears in the holiday theme. */
+  snow?: boolean
+  setSnow?: (snow: boolean) => void
 }
 
-/** The theme switch and the left-to-right / right-to-left switch, for pages that have no top bar. */
-export function AppearanceControls({ theme, setTheme, dir, setDir }: AppearanceControlsProps) {
+/** The theme switch, the snow button and the left-to-right / right-to-left switch. */
+export function AppearanceControls({
+  theme,
+  setTheme,
+  dir,
+  setDir,
+  snow,
+  setSnow,
+}: AppearanceControlsProps) {
   return (
     <div className="flex items-center gap-1.5 sm:gap-2">
+      {theme === 'holiday' && setSnow && (
+        <button
+          type="button"
+          aria-label="Snow"
+          title="Snow"
+          aria-pressed={snow}
+          onClick={() => setSnow(!snow)}
+          className={`rounded-full border border-line p-2.5 transition-colors ${
+            snow ? 'bg-accent text-on-accent' : 'bg-surface text-muted hover:text-fg'
+          }`}
+        >
+          <CloudSnow size={18} />
+        </button>
+      )}
       <div
         role="group"
         aria-label="Theme"

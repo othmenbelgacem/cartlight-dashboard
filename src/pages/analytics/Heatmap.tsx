@@ -7,7 +7,12 @@ export function Heatmap({ heat }: { heat: number[][] }) {
 
   return (
     <div>
-      <div className="relative overflow-x-auto">
+      <div
+        className="relative overflow-x-auto"
+        tabIndex={0}
+        role="region"
+        aria-label="Visitors by weekday and hour, scrollable"
+      >
         <table className="w-full min-w-[44rem] table-fixed border-separate border-spacing-1 text-xs">
           <caption className="sr-only">Visitors by weekday and hour of the day</caption>
           <thead>

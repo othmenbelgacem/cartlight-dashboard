@@ -125,7 +125,7 @@ export function DataTable<T>({
       )}
 
       <div className="relative overflow-x-auto rounded-2xl border border-line">
-        <table className="w-full min-w-[40rem] border-collapse text-sm">
+        <table className="density-rows w-full min-w-[40rem] border-collapse text-sm">
           <caption className="sr-only">{caption}</caption>
           <thead className="bg-raised text-muted">
             <tr>

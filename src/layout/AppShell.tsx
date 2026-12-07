@@ -5,31 +5,23 @@ import {
   Files,
   Languages,
   Menu,
-  Moon,
   PanelLeftClose,
   Search,
-  Snowflake,
   Sparkles,
-  Sun,
-  type LucideIcon,
 } from 'lucide-react'
 import { Link, Outlet, useLocation, useNavigate } from 'react-router'
 import { CommandPalette, type Command } from '../components/ui/CommandPalette'
 import { Snowfall } from '../components/ui/Snowfall'
-import { THEMES, useThemeSettings, type ThemeName } from '../theme/useThemeSettings'
+import { THEMES, useThemeSettings } from '../theme/useThemeSettings'
+import { AppearanceControls } from './AppearanceControls'
 import { ALL_NAV, DEMO_PAGES } from './nav'
 import Sidebar from './Sidebar'
+import { THEME_META } from './themeMeta'
 import { usePageTrail } from './usePageTitle'
 import { NotificationsCenter } from '../notifications/NotificationsCenter'
 
 // The assistant loads the first time someone opens it, so it does not slow down the first visit.
 const AssistantPanel = lazy(() => import('../ai/AssistantPanel'))
-
-const THEME_META: Record<ThemeName, { label: string; Icon: LucideIcon }> = {
-  light: { label: 'Light', Icon: Sun },
-  dark: { label: 'Dark', Icon: Moon },
-  holiday: { label: 'Holiday', Icon: Snowflake },
-}
 
 const SHORTCUT = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'
 
@@ -68,7 +60,9 @@ function Breadcrumbs() {
 }
 
 export default function AppShell() {
-  const { theme, setTheme, dir, setDir, snow, setSnow } = useThemeSettings()
+  // The Settings page reads and changes the same settings, so it receives them through the outlet.
+  const settings = useThemeSettings()
+  const { theme, setTheme, dir, setDir, snow, setSnow } = settings
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -176,6 +170,28 @@ export default function AppShell() {
         collapsed={collapsed}
         onClose={() => setMenuOpen(false)}
         onToggleCollapsed={() => setCollapsed((value) => !value)}
+        mobileExtras={
+          <div className="flex flex-col gap-3">
+            <p className="px-1 text-xs font-medium tracking-wide text-muted uppercase">
+              Appearance
+            </p>
+            <AppearanceControls
+              theme={theme}
+              setTheme={setTheme}
+              dir={dir}
+              setDir={setDir}
+              snow={snow}
+              setSnow={setSnow}
+            />
+            <Link
+              to="/settings?tab=appearance"
+              onClick={() => setMenuOpen(false)}
+              className="px-1 text-sm font-medium text-link underline"
+            >
+              More appearance options
+            </Link>
+          </div>
+        }
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -198,7 +214,7 @@ export default function AppShell() {
               type="button"
               aria-label={`Search ${SHORTCUT}`}
               onClick={() => setPaletteOpen(true)}
-              className="hidden items-center gap-2 rounded-full border border-line bg-surface p-2.5 text-sm text-muted transition-colors hover:text-fg sm:inline-flex md:px-4 md:py-2"
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-surface p-2.5 text-sm text-muted transition-colors hover:text-fg md:px-4 md:py-2"
             >
               <Search size={18} />
               <span className="hidden md:inline">Search</span>{' '}
@@ -217,57 +233,16 @@ export default function AppShell() {
               <Sparkles size={18} />
               <span className="hidden md:inline">Assistant</span>
             </button>
-            {theme === 'holiday' && (
-              <button
-                type="button"
-                aria-label="Snow"
-                title="Snow"
-                aria-pressed={snow}
-                onClick={() => setSnow((value) => !value)}
-                className={`rounded-full border border-line p-2.5 transition-colors ${
-                  snow ? 'bg-accent text-on-accent' : 'bg-surface text-muted hover:text-fg'
-                }`}
-              >
-                <CloudSnow size={18} />
-              </button>
-            )}
-            <div
-              role="group"
-              aria-label="Theme"
-              className="flex rounded-full border border-line bg-surface p-0.5"
-            >
-              {THEMES.map((name) => {
-                const { label, Icon } = THEME_META[name]
-                const active = theme === name
-                return (
-                  <button
-                    key={name}
-                    type="button"
-                    aria-label={label}
-                    title={label}
-                    aria-pressed={active}
-                    onClick={() => setTheme(name)}
-                    className={`rounded-full p-2 transition-colors ${
-                      active ? 'bg-accent text-on-accent' : 'text-muted hover:text-fg'
-                    }`}
-                  >
-                    <Icon size={18} />
-                  </button>
-                )
-              })}
+            <div className="hidden sm:block">
+              <AppearanceControls
+                theme={theme}
+                setTheme={setTheme}
+                dir={dir}
+                setDir={setDir}
+                snow={snow}
+                setSnow={setSnow}
+              />
             </div>
-            <button
-              type="button"
-              aria-label="Right-to-left"
-              title="Right-to-left"
-              aria-pressed={dir === 'rtl'}
-              onClick={() => setDir(dir === 'rtl' ? 'ltr' : 'rtl')}
-              className={`rounded-full border border-line p-2.5 transition-colors ${
-                dir === 'rtl' ? 'bg-accent text-on-accent' : 'bg-surface text-muted hover:text-fg'
-              }`}
-            >
-              <Languages size={18} />
-            </button>
           </div>
         </header>
 
@@ -280,7 +255,7 @@ export default function AppShell() {
             }
           >
             <div key={pathname} className="animate-rise">
-              <Outlet />
+              <Outlet context={settings} />
             </div>
           </Suspense>
         </main>

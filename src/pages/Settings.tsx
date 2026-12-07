@@ -9,7 +9,10 @@ import {
   type Profile,
   type Store,
 } from '../data/settings'
+import { DEFAULT_PLAN, type PlanId } from '../data/billing'
 import { teamMembers, type TeamMember } from '../data/team'
+import { AppearanceTab } from './settings/AppearanceTab'
+import { BillingTab } from './settings/BillingTab'
 import { NotificationsTab } from './settings/NotificationsTab'
 import { ProfileTab } from './settings/ProfileTab'
 import { StoreTab } from './settings/StoreTab'
@@ -22,13 +25,14 @@ export default function Settings() {
   const [store, setStore] = useState<Store>(defaultStore)
   const [notifications, setNotifications] = useState<NotificationPrefs>(defaultNotifications)
   const [members, setMembers] = useState<TeamMember[]>(teamMembers)
+  const [plan, setPlan] = useState<PlanId>(DEFAULT_PLAN)
 
   return (
     <section>
       <h1 className="font-display text-4xl font-bold tracking-tight">Settings</h1>
       <p className="mt-2 max-w-2xl text-muted">
-        Your profile, your store and your team. In this demo, saved changes stay until you reload
-        the page. Connect your own API to keep them.
+        Your profile, your store, your team, your plan and the look of the app. In this demo, saved
+        changes stay until you reload the page. Connect your own API to keep them.
       </p>
 
       <div className="mt-8">
@@ -55,6 +59,18 @@ export default function Settings() {
               id: 'team',
               label: 'Team and roles',
               content: <TeamTab members={members} onChange={setMembers} />,
+            },
+            {
+              id: 'billing',
+              label: 'Billing',
+              content: (
+                <BillingTab plan={plan} onChangePlan={setPlan} memberCount={members.length} />
+              ),
+            },
+            {
+              id: 'appearance',
+              label: 'Appearance',
+              content: <AppearanceTab />,
             },
           ]}
         />

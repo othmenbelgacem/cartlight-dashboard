@@ -20,7 +20,7 @@ function panelStatus() {
 describe('settings page', () => {
   beforeEach(() => localStorage.clear())
 
-  it('has four tabs and opens the one named in the address', async () => {
+  it('has six tabs and opens the one named in the address', async () => {
     open('/settings?tab=team')
     expect(await screen.findByRole('heading', { name: 'Settings' })).toBeInTheDocument()
     expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
@@ -28,6 +28,8 @@ describe('settings page', () => {
       'Store',
       'Notifications',
       'Team and roles',
+      'Billing',
+      'Appearance',
     ])
     expect(screen.getByRole('tab', { name: 'Team and roles' })).toHaveAttribute(
       'aria-selected',

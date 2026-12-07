@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-
+import { ACCENT_OPTIONS } from './accents'
 const css = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), 'themes.css'), 'utf8')
 
 const THEMES = ['light', 'dark', 'holiday'] as const
@@ -64,4 +64,29 @@ describe('theme contrast (WCAG AA, 4.5:1 for text)', () => {
       }
     })
   }
+})
+describe('accent choices', () => {
+  for (const theme of THEMES) {
+    it(`${theme} theme: every accent has readable text, and the new ones stand out from the page`, () => {
+      const t = tokens(theme)
+      for (const { id } of ACCENT_OPTIONS) {
+        const accent = t[`accent-${id}`]
+        const onAccent = t[`on-accent-${id}`]
+        expect(accent, `${theme}: --accent-${id} missing`).toBeDefined()
+        expect(onAccent, `${theme}: --on-accent-${id} missing`).toBeDefined()
+        expect(contrast(onAccent, accent), `${theme}: ${id} text`).toBeGreaterThanOrEqual(4.5)
+        // Marigold is the original bright fill with dark text on it, so it is exempt from this bar.
+        if (id === 'marigold') continue
+        expect(contrast(accent, t.surface), `${theme}: ${id} on surface`).toBeGreaterThanOrEqual(3)
+        expect(contrast(accent, t.bg), `${theme}: ${id} on page`).toBeGreaterThanOrEqual(3)
+      }
+    })
+  }
+
+  it('applies every accent except the default through a rule in themes.css', () => {
+    for (const { id } of ACCENT_OPTIONS) {
+      const rule = new RegExp(`html\\[data-accent=['"]${id}['"]\\]`)
+      expect(rule.test(css), `${id} rule`).toBe(id !== 'marigold')
+    }
+  })
 })

@@ -18,6 +18,17 @@
   --hot: #c23b26;
   --on-hot: #ffffff;
   --control: #668680;
+  /* Accent choices (Settings, Appearance). Each is checked for contrast by themes.test.ts. */
+  --accent-marigold: #ffb020;
+  --on-accent-marigold: #0d2b28;
+  --accent-coral: #c8381f;
+  --on-accent-coral: #ffffff;
+  --accent-sky: #1f5fd1;
+  --on-accent-sky: #ffffff;
+  --accent-violet: #6d38d6;
+  --on-accent-violet: #ffffff;
+  --accent-rose: #b81d63;
+  --on-accent-rose: #ffffff;
 }
 
 [data-theme='dark'] {
@@ -34,6 +45,16 @@
   --hot: #ff7a66;
   --on-hot: #0a201e;
   --control: #66908a;
+  --accent-marigold: #ffb020;
+  --on-accent-marigold: #0a201e;
+  --accent-coral: #ff8f73;
+  --on-accent-coral: #0a201e;
+  --accent-sky: #80b4ff;
+  --on-accent-sky: #0a201e;
+  --accent-violet: #bda2ff;
+  --on-accent-violet: #0a201e;
+  --accent-rose: #ff93bf;
+  --on-accent-rose: #0a201e;
 }
 
 [data-theme='holiday'] {
@@ -50,4 +71,35 @@
   --hot: #ff6b6b;
   --on-hot: #2a0e1a;
   --control: #a06a7b;
+  --accent-marigold: #f5c451;
+  --on-accent-marigold: #2a0e1a;
+  --accent-coral: #ff9b82;
+  --on-accent-coral: #2a0e1a;
+  --accent-sky: #8fc3ff;
+  --on-accent-sky: #2a0e1a;
+  --accent-violet: #c9b0ff;
+  --on-accent-violet: #2a0e1a;
+  --accent-rose: #ff9fc6;
+  --on-accent-rose: #2a0e1a;
+}
+
+/* The chosen accent replaces --accent. Marigold is the default, so it needs no rule. */
+html[data-accent='coral'] {
+  --accent: var(--accent-coral);
+  --on-accent: var(--on-accent-coral);
+}
+
+html[data-accent='sky'] {
+  --accent: var(--accent-sky);
+  --on-accent: var(--on-accent-sky);
+}
+
+html[data-accent='violet'] {
+  --accent: var(--accent-violet);
+  --on-accent: var(--on-accent-violet);
+}
+
+html[data-accent='rose'] {
+  --accent: var(--accent-rose);
+  --on-accent: var(--on-accent-rose);
 }

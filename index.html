@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cartlight</title>
     <script>
-      // Apply the saved theme and direction before first paint, so there is no flash.
+      // Apply the saved look (theme, accent, density and direction) before first paint, so there is no flash.
       ;(function () {
         try {
           var d = document.documentElement
@@ -15,6 +15,9 @@
             t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
           }
           d.dataset.theme = t
+          var a = localStorage.getItem('cartlight.accent')
+          if (a === 'coral' || a === 'sky' || a === 'violet' || a === 'rose') d.dataset.accent = a
+          if (localStorage.getItem('cartlight.density') === 'compact') d.dataset.density = 'compact'
           if (localStorage.getItem('cartlight.dir') === 'rtl') {
             d.dir = 'rtl'
             d.lang = 'ar'

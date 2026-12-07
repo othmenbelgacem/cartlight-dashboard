@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { PanelLeftClose, PanelLeftOpen, X } from 'lucide-react'
 import { NavLink } from 'react-router'
 import { STORE_NAV, SYSTEM_NAV, type NavItem } from './nav'
@@ -34,9 +35,17 @@ type SidebarProps = {
   collapsed: boolean
   onClose: () => void
   onToggleCollapsed: () => void
+  /** Shown at the bottom of the menu on phones, while it is open. */
+  mobileExtras?: ReactNode
 }
 
-export default function Sidebar({ open, collapsed, onClose, onToggleCollapsed }: SidebarProps) {
+export default function Sidebar({
+  open,
+  collapsed,
+  onClose,
+  onToggleCollapsed,
+  mobileExtras,
+}: SidebarProps) {
   const CollapseIcon = collapsed ? PanelLeftOpen : PanelLeftClose
 
   return (
@@ -86,6 +95,10 @@ export default function Sidebar({ open, collapsed, onClose, onToggleCollapsed }:
           <hr className="border-line" />
           <NavGroup items={SYSTEM_NAV} collapsed={collapsed} onNavigate={onClose} />
         </nav>
+
+        {open && mobileExtras && (
+          <div className="border-t border-line p-3 sm:hidden">{mobileExtras}</div>
+        )}
 
         <div className="hidden border-t border-line p-3 lg:block">
           <button

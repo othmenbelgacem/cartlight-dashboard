@@ -87,7 +87,10 @@
     outline-offset: 3px;
   }
 }
-
+/* Table density (Settings, Appearance). "Compact" makes table rows shorter. */
+html[data-density='compact'] .density-rows :is(td, th) {
+  padding-block: 0.375rem;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

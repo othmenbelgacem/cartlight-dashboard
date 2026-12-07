@@ -37,4 +37,7 @@
 - Theme and direction switches on pages that have no top bar.
 - Settings page with four tabs: profile, store details, notifications, and team and roles. Forms explain each mistake, show whether anything is unsaved, and can be reset.
 - Team and roles: invite a person, change a role, remove someone (with a confirmation), and a table of what each role can do.
-- Fixed: tables that scroll sideways no longer stretch the whole page on phones.
+- Billing tab: your plan, the three plans to switch between (a smaller plan is refused while you have too many products or people), usage meters, a sample payment method and invoices. It is a demo, so nothing is charged.
+- Appearance tab: theme, five accent colors, text direction, table density and snow, with a reset button. Changes apply at once and are remembered. Every accent color is checked for contrast in all three themes.
+- The theme, direction and snow switches are now in the phone menu, and the Search button is back in the top bar on phones.
+- Fixed: tables that scroll sideways no longer stretch the whole page on phones, and every scrollable table can be reached with the keyboard.
