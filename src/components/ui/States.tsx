@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { TriangleAlert } from 'lucide-react'
 import { cx } from '../../lib/cx'
+import { Button } from './Button'
 
 /** A grey pulsing placeholder shown while content loads. Decorative, so it is hidden from screen readers. */
 export function Skeleton({ className }: { className?: string }) {
@@ -39,6 +41,45 @@ export function EmptyState({
       <Heading className="mt-4 font-display text-lg font-bold">{title}</Heading>
       {description && <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>}
       {action && <div className="mt-5">{action}</div>}
+    </div>
+  )
+}
+
+type ErrorStateProps = {
+  title?: string
+  description?: string
+  /** Shows a "Try again" button that calls this. */
+  onRetry?: () => void
+  retryLabel?: string
+  /** Extra buttons or links beside "Try again". */
+  action?: ReactNode
+  /** Use 2 when the error sits directly under the page title, otherwise 3. */
+  headingLevel?: 2 | 3
+}
+
+/** Shown when something could not be loaded or a page broke. Screen readers announce it at once. */
+export function ErrorState({
+  title = 'Something went wrong',
+  description = 'Check your connection and try again.',
+  onRetry,
+  retryLabel = 'Try again',
+  action,
+  headingLevel = 2,
+}: ErrorStateProps) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3'
+  return (
+    <div role="alert" className="flex flex-col items-center px-6 py-10 text-center">
+      <div className="rounded-full border border-hot p-3 text-hot">
+        <TriangleAlert size={24} aria-hidden="true" />
+      </div>
+      <Heading className="mt-4 font-display text-lg font-bold">{title}</Heading>
+      <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>
+      {(onRetry || action) && (
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+          {onRetry && <Button onClick={onRetry}>{retryLabel}</Button>}
+          {action}
+        </div>
+      )}
     </div>
   )
 }

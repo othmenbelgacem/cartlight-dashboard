@@ -2,6 +2,8 @@ import { Suspense } from 'react'
 import { Link, Outlet } from 'react-router'
 import { useThemeSettings } from '../theme/useThemeSettings'
 import { AppearanceControls } from './AppearanceControls'
+import { RouteErrorBoundary } from '../components/ErrorBoundary'
+import { FormSkeleton } from '../components/ui/PageSkeletons'
 
 function Logo() {
   return (
@@ -89,15 +91,17 @@ export default function AuthLayout() {
           className="flex flex-1 items-center justify-center p-4 pb-12 sm:p-6 sm:pb-16"
         >
           <div className="w-full max-w-md">
-            <Suspense
-              fallback={
-                <p role="status" className="text-center text-muted">
-                  Loading…
-                </p>
-              }
-            >
-              <Outlet />
-            </Suspense>
+            <RouteErrorBoundary>
+              <Suspense
+                fallback={
+                  <div role="status" aria-busy="true" aria-label="Loading page">
+                    <FormSkeleton />
+                  </div>
+                }
+              >
+                <Outlet />
+              </Suspense>
+            </RouteErrorBoundary>
           </div>
         </main>
       </div>

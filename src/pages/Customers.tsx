@@ -1,14 +1,17 @@
 import { useState } from 'react'
-import { SearchX } from 'lucide-react'
+import { SearchX, Users } from 'lucide-react'
 import { Link } from 'react-router'
 import { Avatar } from '../components/ui/Avatar'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { DataTable, type Column } from '../components/ui/DataTable'
 import { Input } from '../components/ui/fields'
+import { TableSkeleton } from '../components/ui/PageSkeletons'
+import { PageState } from '../components/ui/PageState'
 import { EmptyState } from '../components/ui/States'
 import { SEGMENT_HELP, SEGMENT_LABEL, customerRows, type CustomerRow } from '../data/customerStats'
 import { formatShortDate, formatTnd } from '../lib/format'
+import { usePageState } from '../lib/usePageState'
 import { SegmentBadge } from './customers/SegmentBadge'
 import { filterCustomers, type SegmentFilter } from './customers/filterCustomers'
 
@@ -66,6 +69,7 @@ const columns: Column<CustomerRow>[] = [
 export default function Customers() {
   const [query, setQuery] = useState('')
   const [segment, setSegment] = useState<SegmentFilter>('all')
+  const { status, retry } = usePageState()
 
   const visible = filterCustomers(customerRows, query, segment)
   const count = (id: SegmentFilter) =>
@@ -115,32 +119,47 @@ export default function Customers() {
           className="max-w-md"
         />
         <div className="mt-6">
-          <DataTable
-            caption="Customers"
-            columns={columns}
-            rows={visible}
-            getRowId={(row) => row.id}
-            pageSize={8}
+          <PageState
+            status={status}
+            onRetry={retry}
+            skeleton={<TableSkeleton />}
             empty={
               <EmptyState
-                icon={<SearchX size={24} />}
+                icon={<Users size={24} />}
                 headingLevel={2}
-                title="No customers match"
-                description="Try a different search, or show everyone."
-                action={
-                  <Button
-                    variant="secondary"
-                    onClick={() => {
-                      setQuery('')
-                      setSegment('all')
-                    }}
-                  >
-                    Show all customers
-                  </Button>
-                }
+                title="No customers yet"
+                description="People show up here after their first order."
               />
             }
-          />
+            errorTitle="We could not load the customers"
+          >
+            <DataTable
+              caption="Customers"
+              columns={columns}
+              rows={visible}
+              getRowId={(row) => row.id}
+              pageSize={8}
+              empty={
+                <EmptyState
+                  icon={<SearchX size={24} />}
+                  headingLevel={2}
+                  title="No customers match"
+                  description="Try a different search, or show everyone."
+                  action={
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        setQuery('')
+                        setSegment('all')
+                      }}
+                    >
+                      Show all customers
+                    </Button>
+                  }
+                />
+              }
+            />
+          </PageState>
         </div>
       </Card>
     </div>

@@ -1,16 +1,19 @@
 import { useState } from 'react'
-import { LayoutGrid, List, Plus, SearchX } from 'lucide-react'
+import { LayoutGrid, List, Package, Plus, SearchX } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { DataTable, type Column } from '../components/ui/DataTable'
 import { Input, Select } from '../components/ui/fields'
+import { CardGridSkeleton, TableSkeleton } from '../components/ui/PageSkeletons'
+import { PageState } from '../components/ui/PageState'
 import { EmptyState } from '../components/ui/States'
 import { useToast } from '../components/ui/toast-context'
 import { products as seedProducts } from '../data'
 import type { Product, ProductStatus } from '../data/types'
 import { formatTnd } from '../lib/format'
+import { usePageState } from '../lib/usePageState'
 import { ProductArt } from './products/ProductArt'
 import { ProductDrawer } from './products/ProductDrawer'
 import { ProductStatusBadge, StockMeter } from './products/ProductParts'
@@ -72,6 +75,7 @@ export default function Products() {
   const [filters, setFilters] = useState<ProductFilters>(DEFAULT_PRODUCT_FILTERS)
   // A product id to edit, "new" to add a product, or null when the drawer is closed.
   const [editing, setEditing] = useState<string | 'new' | null>(null)
+  const { status, retry } = usePageState()
 
   const visible = filterProducts(items, filters)
   const low = items.filter((product) => stockLevel(product.stock) === 'low').length
@@ -265,30 +269,46 @@ export default function Products() {
         </div>
 
         <div className="mt-6">
-          {view === 'grid' ? (
-            visible.length === 0 ? (
-              empty
+          <PageState
+            status={status}
+            onRetry={retry}
+            skeleton={view === 'grid' ? <CardGridSkeleton /> : <TableSkeleton />}
+            empty={
+              <EmptyState
+                icon={<Package size={24} />}
+                headingLevel={2}
+                title="No products yet"
+                description="Add your first product to start selling."
+                action={<Button onClick={() => setEditing('new')}>Add product</Button>}
+              />
+            }
+            errorTitle="We could not load the products"
+          >
+            {view === 'grid' ? (
+              visible.length === 0 ? (
+                empty
+              ) : (
+                <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {visible.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      onEdit={() => setEditing(product.id)}
+                    />
+                  ))}
+                </ul>
+              )
             ) : (
-              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {visible.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onEdit={() => setEditing(product.id)}
-                  />
-                ))}
-              </ul>
-            )
-          ) : (
-            <DataTable
-              caption="Products"
-              columns={columns}
-              rows={visible}
-              getRowId={(product) => product.id}
-              pageSize={8}
-              empty={empty}
-            />
-          )}
+              <DataTable
+                caption="Products"
+                columns={columns}
+                rows={visible}
+                getRowId={(product) => product.id}
+                pageSize={8}
+                empty={empty}
+              />
+            )}
+          </PageState>
         </div>
       </Card>
 

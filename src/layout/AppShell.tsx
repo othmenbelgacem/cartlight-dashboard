@@ -19,6 +19,8 @@ import Sidebar from './Sidebar'
 import { THEME_META } from './themeMeta'
 import { usePageTrail } from './usePageTitle'
 import { NotificationsCenter } from '../notifications/NotificationsCenter'
+import { RouteErrorBoundary } from '../components/ErrorBoundary'
+import { PageSkeleton } from '../components/ui/PageSkeletons'
 
 // The assistant loads the first time someone opens it, so it does not slow down the first visit.
 const AssistantPanel = lazy(() => import('../ai/AssistantPanel'))
@@ -247,17 +249,19 @@ export default function AppShell() {
         </header>
 
         <main id="main" tabIndex={-1} className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6 lg:p-8">
-          <Suspense
-            fallback={
-              <p role="status" className="text-muted">
-                Loading…
-              </p>
-            }
-          >
-            <div key={pathname} className="animate-rise">
-              <Outlet context={settings} />
-            </div>
-          </Suspense>
+          <RouteErrorBoundary>
+            <Suspense
+              fallback={
+                <div role="status" aria-busy="true" aria-label="Loading page">
+                  <PageSkeleton />
+                </div>
+              }
+            >
+              <div key={pathname} className="animate-rise">
+                <Outlet context={settings} />
+              </div>
+            </Suspense>
+          </RouteErrorBoundary>
         </main>
       </div>
 

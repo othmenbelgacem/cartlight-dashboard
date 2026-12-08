@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Kanban, List, SearchX } from 'lucide-react'
+import { Kanban, List, SearchX, ShoppingBag } from 'lucide-react'
 import { useSearchParams } from 'react-router'
 import { Avatar } from '../components/ui/Avatar'
 import { Button } from '../components/ui/Button'
@@ -7,11 +7,14 @@ import { Card } from '../components/ui/Card'
 import { DataTable, type Column } from '../components/ui/DataTable'
 import { Input, Select } from '../components/ui/fields'
 import { OrderStatusBadge } from '../components/ui/OrderStatusBadge'
+import { CardGridSkeleton, TableSkeleton } from '../components/ui/PageSkeletons'
+import { PageState } from '../components/ui/PageState'
 import { EmptyState } from '../components/ui/States'
 import { useToast } from '../components/ui/toast-context'
 import { getCustomer, orders as seedOrders } from '../data'
 import type { Order, OrderStatus } from '../data/types'
 import { formatShortDate, formatTnd } from '../lib/format'
+import { usePageState } from '../lib/usePageState'
 import { OrderDrawer } from './orders/OrderDrawer'
 import { PipelineBoard } from './orders/PipelineBoard'
 import {
@@ -39,6 +42,7 @@ export default function Orders() {
   const [orders, setOrders] = useState<Order[]>(seedOrders)
   const [filters, setFilters] = useState<OrderFilters>(DEFAULT_FILTERS)
   const [openId, setOpenId] = useState<string | null>(null)
+  const { status, retry } = usePageState()
 
   const visible = filterOrders(orders, filters, customerName, TODAY)
   const openOrder = orders.find((order) => order.id === openId) ?? null
@@ -199,57 +203,72 @@ export default function Orders() {
         </div>
 
         <div className="mt-6">
-          {view === 'board' ? (
-            <>
-              <p className="mb-4 text-sm text-muted">
-                Drag a card to another column, or use the ⋯ menu on a card. Cancelled orders are not
-                shown here.
-              </p>
-              <PipelineBoard orders={visible} onMove={moveOrder} onOpen={setOpenId} />
-            </>
-          ) : (
-            <DataTable
-              caption="Orders"
-              columns={columns}
-              rows={visible}
-              getRowId={(order) => order.id}
-              getRowLabel={(order) => `order ${order.id}`}
-              pageSize={10}
-              selectable
-              selectionHint="Tick rows to update several orders together."
-              bulkActions={(ids, clear) => (
-                <>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => markAll(ids, 'packed', clear)}
-                  >
-                    Mark as packed
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() => markAll(ids, 'shipped', clear)}
-                  >
-                    Mark as shipped
-                  </Button>
-                </>
-              )}
-              empty={
-                <EmptyState
-                  icon={<SearchX size={24} />}
-                  headingLevel={2}
-                  title="No orders match"
-                  description="Try a different search, or clear the filters."
-                  action={
-                    <Button variant="secondary" onClick={() => setFilters(DEFAULT_FILTERS)}>
-                      Clear filters
+          <PageState
+            status={status}
+            onRetry={retry}
+            skeleton={view === 'board' ? <CardGridSkeleton count={4} /> : <TableSkeleton />}
+            empty={
+              <EmptyState
+                icon={<ShoppingBag size={24} />}
+                headingLevel={2}
+                title="No orders yet"
+                description="Orders show up here as soon as customers check out."
+              />
+            }
+            errorTitle="We could not load the orders"
+          >
+            {view === 'board' ? (
+              <>
+                <p className="mb-4 text-sm text-muted">
+                  Drag a card to another column, or use the ⋯ menu on a card. Cancelled orders are
+                  not shown here.
+                </p>
+                <PipelineBoard orders={visible} onMove={moveOrder} onOpen={setOpenId} />
+              </>
+            ) : (
+              <DataTable
+                caption="Orders"
+                columns={columns}
+                rows={visible}
+                getRowId={(order) => order.id}
+                getRowLabel={(order) => `order ${order.id}`}
+                pageSize={10}
+                selectable
+                selectionHint="Tick rows to update several orders together."
+                bulkActions={(ids, clear) => (
+                  <>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => markAll(ids, 'packed', clear)}
+                    >
+                      Mark as packed
                     </Button>
-                  }
-                />
-              }
-            />
-          )}
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => markAll(ids, 'shipped', clear)}
+                    >
+                      Mark as shipped
+                    </Button>
+                  </>
+                )}
+                empty={
+                  <EmptyState
+                    icon={<SearchX size={24} />}
+                    headingLevel={2}
+                    title="No orders match"
+                    description="Try a different search, or clear the filters."
+                    action={
+                      <Button variant="secondary" onClick={() => setFilters(DEFAULT_FILTERS)}>
+                        Clear filters
+                      </Button>
+                    }
+                  />
+                }
+              />
+            )}
+          </PageState>
         </div>
       </Card>
 

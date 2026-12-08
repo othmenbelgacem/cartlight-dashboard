@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { useSearchParams } from 'react-router'
+import { FormSkeleton } from '../components/ui/PageSkeletons'
+import { PageState } from '../components/ui/PageState'
 import { Tabs } from '../components/ui/Tabs'
 import {
   defaultNotifications,
@@ -11,6 +13,7 @@ import {
 } from '../data/settings'
 import { DEFAULT_PLAN, type PlanId } from '../data/billing'
 import { teamMembers, type TeamMember } from '../data/team'
+import { usePageState } from '../lib/usePageState'
 import { AppearanceTab } from './settings/AppearanceTab'
 import { BillingTab } from './settings/BillingTab'
 import { NotificationsTab } from './settings/NotificationsTab'
@@ -20,6 +23,7 @@ import { TeamTab } from './settings/TeamTab'
 
 export default function Settings() {
   const [params] = useSearchParams()
+  const { status, retry } = usePageState()
   // The saved values live here, so they stay when you switch tabs. They reset when the page reloads.
   const [profile, setProfile] = useState<Profile>(defaultProfile)
   const [store, setStore] = useState<Store>(defaultStore)
@@ -36,44 +40,51 @@ export default function Settings() {
       </p>
 
       <div className="mt-8">
-        <Tabs
-          label="Settings sections"
-          initialId={params.get('tab') ?? undefined}
-          tabs={[
-            {
-              id: 'profile',
-              label: 'Profile',
-              content: <ProfileTab saved={profile} onSave={setProfile} />,
-            },
-            {
-              id: 'store',
-              label: 'Store',
-              content: <StoreTab saved={store} onSave={setStore} />,
-            },
-            {
-              id: 'notifications',
-              label: 'Notifications',
-              content: <NotificationsTab saved={notifications} onSave={setNotifications} />,
-            },
-            {
-              id: 'team',
-              label: 'Team and roles',
-              content: <TeamTab members={members} onChange={setMembers} />,
-            },
-            {
-              id: 'billing',
-              label: 'Billing',
-              content: (
-                <BillingTab plan={plan} onChangePlan={setPlan} memberCount={members.length} />
-              ),
-            },
-            {
-              id: 'appearance',
-              label: 'Appearance',
-              content: <AppearanceTab />,
-            },
-          ]}
-        />
+        <PageState
+          status={status}
+          onRetry={retry}
+          skeleton={<FormSkeleton />}
+          errorTitle="We could not load your settings"
+        >
+          <Tabs
+            label="Settings sections"
+            initialId={params.get('tab') ?? undefined}
+            tabs={[
+              {
+                id: 'profile',
+                label: 'Profile',
+                content: <ProfileTab saved={profile} onSave={setProfile} />,
+              },
+              {
+                id: 'store',
+                label: 'Store',
+                content: <StoreTab saved={store} onSave={setStore} />,
+              },
+              {
+                id: 'notifications',
+                label: 'Notifications',
+                content: <NotificationsTab saved={notifications} onSave={setNotifications} />,
+              },
+              {
+                id: 'team',
+                label: 'Team and roles',
+                content: <TeamTab members={members} onChange={setMembers} />,
+              },
+              {
+                id: 'billing',
+                label: 'Billing',
+                content: (
+                  <BillingTab plan={plan} onChangePlan={setPlan} memberCount={members.length} />
+                ),
+              },
+              {
+                id: 'appearance',
+                label: 'Appearance',
+                content: <AppearanceTab />,
+              },
+            ]}
+          />
+        </PageState>
       </div>
     </section>
   )

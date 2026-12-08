@@ -9,7 +9,8 @@ import { DataTable, type Column } from '../components/ui/DataTable'
 import { DropdownMenu } from '../components/ui/DropdownMenu'
 import { Input, Select, Textarea } from '../components/ui/fields'
 import { Drawer, Modal } from '../components/ui/Overlays'
-import { EmptyState, Skeleton } from '../components/ui/States'
+import { TableSkeleton } from '../components/ui/PageSkeletons'
+import { EmptyState, ErrorState, Skeleton } from '../components/ui/States'
 import { Tabs } from '../components/ui/Tabs'
 import { useToast } from '../components/ui/toast-context'
 import { Tooltip } from '../components/ui/Tooltip'
@@ -315,6 +316,38 @@ export default function Components() {
             description="Orders show up here as soon as customers check out."
             action={<Button variant="secondary">Add a test order</Button>}
           />
+        </BentoTile>
+
+        <BentoTile size="large">
+          <h2 className={h2}>Error state</h2>
+          <ErrorState
+            headingLevel={3}
+            title="We could not load the orders"
+            description="Check your connection and try again."
+            onRetry={() => undefined}
+          />
+        </BentoTile>
+
+        <BentoTile size="large">
+          <h2 className={h2}>Table loading placeholder</h2>
+          <div className="mt-4" role="status" aria-label="Loading the table">
+            <TableSkeleton rows={3} />
+          </div>
+        </BentoTile>
+
+        <BentoTile size="large">
+          <h2 className={h2}>Preview the states of any page</h2>
+          <p className="mt-3 text-muted">
+            Every main page can show a loading, an error and an empty state. Add{' '}
+            <code className={kbd}>?state=loading</code>, <code className={kbd}>?state=error</code>{' '}
+            or <code className={kbd}>?state=empty</code> to the address, for example{' '}
+            <code className={kbd}>/orders?state=error</code>.
+          </p>
+          <p className="mt-3 text-sm text-muted">
+            To use real data, replace the body of <code className={kbd}>usePageState</code> in{' '}
+            <code className={kbd}>src/lib/usePageState.ts</code>. Each page already shows the right
+            state for each status.
+          </p>
         </BentoTile>
 
         <BentoTile size="large">

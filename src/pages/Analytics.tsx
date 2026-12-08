@@ -1,7 +1,10 @@
 import { lazy, Suspense } from 'react'
 import { useSearchParams } from 'react-router'
 import { BentoGrid, BentoTile } from '../components/ui/Card'
-import { Skeleton } from '../components/ui/States'
+import { EmptyState, Skeleton } from '../components/ui/States'
+import { DashboardSkeleton } from '../components/ui/PageSkeletons'
+import { PageState } from '../components/ui/PageState'
+import { ChartColumn } from 'lucide-react'
 import {
   RANGES,
   WEEKDAY_NAMES,
@@ -13,6 +16,7 @@ import {
   type RangeDays,
 } from '../data/analytics'
 import { formatCount, formatPercent, formatRate, formatTnd } from '../lib/format'
+import { usePageState } from '../lib/usePageState'
 import { Funnel } from './analytics/Funnel'
 import { Heatmap } from './analytics/Heatmap'
 
@@ -54,6 +58,8 @@ export default function Analytics() {
   const requested = Number(params.get('range'))
   const range = (RANGES as number[]).includes(requested) ? (requested as RangeDays) : 30
 
+  const { status, retry } = usePageState()
+
   const { points, stats, previous } = reportFor(range)
   const funnel = funnelFor(points)
   const busiest = busiestSlot(visitHeat)
@@ -90,53 +96,70 @@ export default function Analytics() {
         </div>
       </div>
 
-      <BentoGrid className="mt-8">
-        <h2 className="sr-only md:col-span-6 lg:col-span-12">Key numbers</h2>
-        <StatTile
-          label="Visitors"
-          value={formatCount(stats.visits)}
-          change={changeBetween(stats.visits, previous?.visits)}
-        />
-        <StatTile
-          label="Conversion rate"
-          value={formatRate(stats.conversion)}
-          change={changeBetween(stats.conversion, previous?.conversion)}
-        />
-        <StatTile
-          label="Orders"
-          value={formatCount(stats.orders)}
-          change={changeBetween(stats.orders, previous?.orders)}
-        />
-        <StatTile
-          label="Revenue"
-          value={formatTnd(stats.revenue)}
-          change={changeBetween(stats.revenue, previous?.revenue)}
-        />
+      <div className="mt-8">
+        <PageState
+          status={status}
+          onRetry={retry}
+          skeleton={<DashboardSkeleton />}
+          empty={
+            <EmptyState
+              icon={<ChartColumn size={24} />}
+              headingLevel={2}
+              title="No visits yet"
+              description="Visits will show here once your shop is live."
+            />
+          }
+          errorTitle="We could not load the numbers"
+        >
+          <BentoGrid>
+            <h2 className="sr-only md:col-span-6 lg:col-span-12">Key numbers</h2>
+            <StatTile
+              label="Visitors"
+              value={formatCount(stats.visits)}
+              change={changeBetween(stats.visits, previous?.visits)}
+            />
+            <StatTile
+              label="Conversion rate"
+              value={formatRate(stats.conversion)}
+              change={changeBetween(stats.conversion, previous?.conversion)}
+            />
+            <StatTile
+              label="Orders"
+              value={formatCount(stats.orders)}
+              change={changeBetween(stats.orders, previous?.orders)}
+            />
+            <StatTile
+              label="Revenue"
+              value={formatTnd(stats.revenue)}
+              change={changeBetween(stats.revenue, previous?.revenue)}
+            />
 
-        <BentoTile size="wide">
-          <h2 className={h2}>Visitors</h2>
-          <p className="mt-1 mb-4 text-sm text-muted">Per day, last {range} days</p>
-          <Suspense fallback={<Skeleton className="h-72 w-full" />}>
-            <TrafficChart data={points} label={`Daily visitors for the last ${range} days`} />
-          </Suspense>
-        </BentoTile>
+            <BentoTile size="wide">
+              <h2 className={h2}>Visitors</h2>
+              <p className="mt-1 mb-4 text-sm text-muted">Per day, last {range} days</p>
+              <Suspense fallback={<Skeleton className="h-72 w-full" />}>
+                <TrafficChart data={points} label={`Daily visitors for the last ${range} days`} />
+              </Suspense>
+            </BentoTile>
 
-        <BentoTile size="medium">
-          <h2 className={h2}>Shopping journey</h2>
-          <p className="mt-1 mb-4 text-sm text-muted">From visit to order, last {range} days</p>
-          <Funnel steps={funnel} />
-        </BentoTile>
+            <BentoTile size="medium">
+              <h2 className={h2}>Shopping journey</h2>
+              <p className="mt-1 mb-4 text-sm text-muted">From visit to order, last {range} days</p>
+              <Funnel steps={funnel} />
+            </BentoTile>
 
-        <BentoTile size="full">
-          <h2 className={h2}>When visitors come</h2>
-          <p className="mt-1 mb-4 text-sm text-muted">
-            The busiest time is {WEEKDAY_NAMES[busiest.dayIndex]} at {busiest.hour}:00, with{' '}
-            {formatCount(busiest.visits)} visitors in the last 30 days. This chart always covers the
-            last 30 days.
-          </p>
-          <Heatmap heat={visitHeat} />
-        </BentoTile>
-      </BentoGrid>
+            <BentoTile size="full">
+              <h2 className={h2}>When visitors come</h2>
+              <p className="mt-1 mb-4 text-sm text-muted">
+                The busiest time is {WEEKDAY_NAMES[busiest.dayIndex]} at {busiest.hour}:00, with{' '}
+                {formatCount(busiest.visits)} visitors in the last 30 days. This chart always covers
+                the last 30 days.
+              </p>
+              <Heatmap heat={visitHeat} />
+            </BentoTile>
+          </BentoGrid>
+        </PageState>
+      </div>
     </div>
   )
 }

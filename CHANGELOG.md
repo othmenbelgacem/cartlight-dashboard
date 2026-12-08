@@ -41,3 +41,5 @@
 - Appearance tab: theme, five accent colors, text direction, table density and snow, with a reset button. Changes apply at once and are remembered. Every accent color is checked for contrast in all three themes.
 - The theme, direction and snow switches are now in the phone menu, and the Search button is back in the top bar on phones.
 - Fixed: tables that scroll sideways no longer stretch the whole page on phones, and every scrollable table can be reached with the keyboard.
+- Loading, error and empty states on every main page. Add `?state=loading`, `?state=error` or `?state=empty` to an address, for example `/orders?state=error`, to see them. `usePageState` in `src/lib/usePageState.ts` is the one place to connect your own data loading.
+- A loading skeleton shows while a page's code loads, and an error boundary shows a friendly message with a "Try again" button instead of a blank screen if a page breaks.
